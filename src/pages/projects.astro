@@ -1,24 +1,20 @@
 ---
-import { getCollection, render } from 'astro:content';
+import { getCollection } from 'astro:content';
 import Base from '../layouts/Base.astro';
 
 const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
-const entries = (await getCollection('projects')).sort((a, b) => a.data.order - b.data.order);
-const projects = await Promise.all(entries.map(async (p) => ({ ...p.data, Content: (await render(p)).Content })));
+const projects = (await getCollection('projects')).sort((a, b) => a.data.order - b.data.order);
 ---
 <Base title="K.UP | Projects">
     <div class="page">
-        <nav class="links">
-            <a class="back-link" href={base}>← Back</a>
-        </nav>
         <h1 class="name">Projects</h1>
         <div class="cards">
-            {projects.map(({ title, image, tags, Content }) => (
+            {projects.map(({ id, data: { title, summary, image, tags } }) => (
                 <article class="project-card">
-                    <img class="project-photo" src={`${base}images/projects/${image}`} alt={title} />
+                    {image && <img class="project-photo" src={`${base}images/projects/${image}`} alt="" />}
                     <div class="project-info">
-                        <h2 class="project-title">{title}</h2>
-                        <div class="project-desc"><Content /></div>
+                        <h2 class="project-title"><a href={`${base}projects/${id}.html`}>{title}</a></h2>
+                        <p class="project-desc">{summary}</p>
                         <ul class="project-tags">
                             {tags.map((tag) => <li>{tag}</li>)}
                         </ul>

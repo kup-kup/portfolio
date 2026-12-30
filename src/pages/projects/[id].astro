@@ -1,0 +1,30 @@
+---
+import { getCollection, render } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+
+export async function getStaticPaths() {
+    const projects = await getCollection('projects');
+    return projects.map((project) => ({ params: { id: project.id }, props: { project } }));
+}
+
+const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
+const { project } = Astro.props;
+const { title, summary, image, tags } = project.data;
+const { Content } = await render(project);
+---
+<Base title={`K.UP | ${title}`} description={summary}>
+    <article class="page">
+        <nav class="links" aria-label="Breadcrumb">
+            <a href={`${base}projects.html`}>← All projects</a>
+        </nav>
+        {image && <img class="project-photo" src={`${base}images/projects/${image}`} alt="" />}
+        <h1 class="name">{title}</h1>
+        <ul class="project-tags">
+            {tags.map((tag) => <li>{tag}</li>)}
+        </ul>
+        <div class="prose">
+            <p>{summary}</p>
+            <Content />
+        </div>
+    </article>
+</Base>

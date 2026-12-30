@@ -4,6 +4,7 @@ import '../styles/global.css';
 const { title, description = '' } = Astro.props;
 // the deploy base path may come without a trailing slash
 const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
+const inProjects = Astro.url.pathname.includes('/projects');
 ---
 <!DOCTYPE html>
 <html lang="en">
@@ -18,7 +19,23 @@ const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
 </head>
 
 <body>
-    <slot />
+    <header class="site-bar">
+        <a href={base}>K.UP</a>
+        <nav class="links" aria-label="Main">
+            <a href={base}>Home</a>
+            <a href={`${base}projects.html`} aria-current={inProjects ? 'page' : undefined}>Projects</a>
+            <a href={`${base}experience.html`} aria-current={Astro.url.pathname.includes('/experience') ? 'page' : undefined}>Experience</a>
+        </nav>
+    </header>
+    <main>
+        <slot />
+    </main>
+    <footer class="site-bar">
+        <span>Konkanok Umnartyuttithum</span>
+        <nav class="links" aria-label="Contact">
+            <a href="https://github.com/kup-kup">GitHub</a>
+        </nav>
+    </footer>
 </body>
 
 </html>
