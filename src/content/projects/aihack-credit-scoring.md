@@ -1,5 +1,6 @@
 ---
 title: Credit Scoring Competition (Aihack Thailand 2026)
+image: aihack-credit-scoring.jpg
 tags: [Python, LightGBM, CatBoost, PyTorch, Claude Code]
 order: 3
 summary: "Modelling and experiment tooling for a team of five in a one-week credit scoring competition, including an automated experiment loop."

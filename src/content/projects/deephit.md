@@ -1,5 +1,6 @@
 ---
 title: Predicting When Borrowers Default with DeepHit
+image: deephit.jpg
 tags: [Python, Survival Analysis, Deep Learning, Credit Risk, TensorFlow]
 order: 4
 summary: "A deep survival model that predicts when a loan will default, not only whether it will. The tuned model scored IBS 0.0859 and C-index 0.8659 on a held-out test set."

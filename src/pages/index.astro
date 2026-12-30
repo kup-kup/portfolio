@@ -1,11 +1,37 @@
 ---
+import { getCollection } from 'astro:content';
 import Base from '../layouts/Base.astro';
 
 const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
+const projects = (await getCollection('projects', (p) => p.body?.trim())).sort((a, b) => a.data.order - b.data.order);
+
+// each half of a row repeats its projects up to 9 tiles so it stays wider than the screen
+const rows = [0, 1].map((r) => {
+    const own = projects.filter((_, i) => i % 2 === r);
+    const half = Array(Math.ceil(9 / own.length)).fill(own).flat();
+    return [...half, ...half].map((project, i) => ({ ...project, copy: i >= own.length }));
+});
 ---
 <Base title="K.UP | Data Science Enthusiast">
-    <div class="container">
-        <div class="left">
+    <section class="reel" aria-label="Projects">
+        {rows.map((row) => (
+            <div class="reel-row">
+                <ul class="reel-track">
+                    {row.map(({ id, copy, data: { title, image } }) => (
+                        <li class:list={['reel-tile', { copy }]} aria-hidden={copy ? 'true' : undefined}>
+                            <a href={`${base}projects/${id}.html`} tabindex={copy ? -1 : undefined}>
+                                {image && <img src={`${base}images/projects/${image}`} alt="" />}
+                                <span>{title}</span>
+                            </a>
+                        </li>
+                    ))}
+                </ul>
+            </div>
+        ))}
+    </section>
+
+    <div class="intro">
+        <div class="about">
             <h1 class="name">Konkanok Umnartyuttithum (Pound)</h1>
             <p class="tagline">Junior Data Science Student</p>
             <p class="bio">
@@ -14,8 +40,30 @@ const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
                 Committed to continuous learning, aiming to make an impact in my field.
             </p>
         </div>
-        <div class="right">
-            <img class="photo" src={`${base}images/silhouette_profile.png`} alt="Konkanok Umnartyuttithum" />
-        </div>
     </div>
+
+    <script>
+        // CSS can only pause instantly, so ramp the playback rate to ease in and out of the stop
+        const reel = document.querySelector('.reel')!;
+        let target = 1, progress = 1, last = 0, frame = 0;
+
+        function step(now: number) {
+            const delta = (now - last) / 400;
+            last = now;
+            progress = target ? Math.min(1, progress + delta) : Math.max(0, progress - delta);
+            const rate = progress * progress * (3 - 2 * progress);
+            reel.getAnimations({ subtree: true }).forEach((animation) => (animation.playbackRate = rate));
+            if (progress !== target) frame = requestAnimationFrame(step);
+        }
+
+        function ease(to: number) {
+            target = to;
+            cancelAnimationFrame(frame);
+            last = performance.now();
+            frame = requestAnimationFrame(step);
+        }
+
+        reel.addEventListener('pointerenter', () => ease(0));
+        reel.addEventListener('pointerleave', () => ease(1));
+    </script>
 </Base>

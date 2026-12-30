@@ -1,5 +1,6 @@
 ---
 title: AlphaZero Chess Engine with Heuristic Guidance
+image: alphazero.jpg
 tags: [Python, PyTorch, Reinforcement Learning, MCTS, Experiment Design]
 order: 1
 summary: "A chess engine built AlphaZero-style from scratch, used to test whether temporary hand-written guidance speeds up early training. It gained 430-507 Elo at four of five checkpoints, at about half the self-play throughput."

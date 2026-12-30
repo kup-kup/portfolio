@@ -1,5 +1,6 @@
 ---
 title: Clustering Customer Emails at Agoda
+image: agoda-email-clustering.jpg
 tags: [Python, SQL, NLP, Clustering, Sentence Transformers]
 order: 2
 summary: "A three-stage pipeline that groups customer support emails by issue, built during my data analyst internship at Agoda."
